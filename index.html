@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La mia libreria</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#d9ddd0;--fg:#27302b;--card:#f4f6ef;--line:#b3bba9;--acc:#2f5d50;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d2420;--fg:#e4e9df;--card:#2a332e;--line:#44504a;--acc:#7fc0a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d2420;--fg:#e4e9df;--card:#2a332e;--line:#44504a;--acc:#7fc0a8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+h1,h2,h3,.bar b{font-family:Fraunces,Georgia,serif}
+button,select,input,textarea{font:inherit;color:inherit}
+#app{max-width:980px;margin:auto;padding:14px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bar a{color:var(--acc);text-decoration:none;font-weight:600}
+.bar button,.pri{background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin-left:6px;font-weight:600}
+.bar b{font-size:1.3rem}
+.home{text-align:center;padding:10px 0}
+.home h1{font-size:2.2rem;margin:.2em 0}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+@media(max-width:560px){.doors{grid-template-columns:1fr}}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:240px;padding:20px;color:#fff;text-decoration:none;text-align:left}
+.door b{font:800 1.4rem Fraunces,Georgia,serif}
+.wood{background:repeating-linear-gradient(90deg,#8d5a33 0 22px,#7b4b2a 22px 24px);border:9px solid #4a2e17;border-radius:110px 110px 8px 8px/80px 80px 8px 8px}
+.kdoor{background:#17181a;border:6px solid #3a3b3e;border-radius:24px}
+.kdoor:before{content:"";position:absolute;inset:14px 14px 70px;background:#e6e3da;border-radius:6px}
+.wl{display:inline-block;color:var(--acc);font-weight:600}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fl input,.fl select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.fl input{flex:1;min-width:180px}
+.fl option,.fg option{text-transform:capitalize}
+.shelf{background:repeating-linear-gradient(90deg,#7e4d2c 0 30px,#74462a 30px 32px);border:10px solid #4a2e17;border-radius:6px;padding:0 8px 4px;box-shadow:inset 0 0 40px #0007}
+.row{display:flex;align-items:flex-end;gap:3px;padding:0 8px;margin-top:18px;border-bottom:16px solid #4a2e17}
+.sp{border:0;border-radius:3px 3px 1px 1px;padding:8px 0 5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:inset -3px 0 5px #0005,inset 2px 0 3px #fff3;transition:transform .15s}
+.sp:hover{transform:translateY(-6px)}
+.sp span{writing-mode:vertical-rl;font-size:11px;font-weight:700;overflow:hidden;max-height:112px}
+.sp em{font-size:10px;font-style:normal}
+.fc{width:72px;height:108px;background-size:cover;background-position:center;padding:0}
+.kin{background:#17181a;border-radius:30px;padding:24px 18px 40px;max-width:760px;margin:auto;position:relative;box-shadow:0 10px 30px #0006}
+.kin:after{content:"";position:absolute;bottom:14px;left:50%;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:#3a3b3e}
+.scr{background:#e6e3da;color:#222;border-radius:6px;padding:12px;min-height:300px}
+.kb{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:6px;margin-bottom:12px;font-family:Fraunces,Georgia,serif}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.t{background:none;border:0;text-align:left;cursor:pointer;padding:0;color:#222}
+.t small{display:block;line-height:1.2;font-size:12px;margin-top:3px}.t .a{color:#666}
+.cv{aspect-ratio:2/3;background-size:cover;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font:700 13px Fraunces,Georgia,serif;border-radius:2px;box-shadow:0 2px 5px #0004}
+.em{text-align:center;padding:30px 10px;color:inherit}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:14px;z-index:9}
+.mo{position:relative;background:var(--card);color:var(--fg);border-radius:14px;padding:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.mo h2{margin:0 0 10px}.x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:1.2rem;cursor:pointer}
+.dt{display:flex;gap:16px}.dt .cv,.dt img{width:120px;flex:none;border-radius:3px}.dt p{margin:.3em 0}.mt{opacity:.7}.nt{font-style:italic}
+.vg{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 14px}
+.vg button{font-size:12px;width:34px;padding:4px 0;border-radius:4px;border:0;cursor:pointer;background:none}
+.vg .y{background:var(--acc);color:var(--bg)}.vg .n{border:1px dashed var(--line);opacity:.7}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.fg{grid-template-columns:1fr}}
+.fg label{display:flex;flex-direction:column;gap:3px;font-size:14px}.fg .w{grid-column:1/-1}.fg .ck{flex-direction:row;align-items:center;gap:8px}
+.fg input,.fg select,.fg textarea{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.er{color:#c0392b;margin:0 0 8px;min-height:1em}
+.mo ol{padding-left:20px}.mo textarea{width:100%;margin:8px 0;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.wi{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.wi div{flex:1}.wi small{opacity:.7}
+.wi button{border:1px solid var(--acc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S=(id,title,author,type,fmt,series,vol,tot,genre,status,rating,color,wish)=>({id,title,author,type,fmt,series,vol,tot,genre,status,rating,notes:"",color,cover:"",wish:!!wish});
+const SAMPLE=[
+S(1,"Percy Jackson e il ladro di fulmini","Rick Riordan","libro","fisico","Percy Jackson e gli dei dell’Olimpo",1,5,"Fantasy","Letto",5,"#2f6f8f"),
+S(2,"Il mare dei mostri","Rick Riordan","libro","fisico","Percy Jackson e gli dei dell’Olimpo",2,5,"Fantasy","Letto",4,"#3d8a6e"),
+S(3,"La maledizione del titano","Rick Riordan","libro","fisico","Percy Jackson e gli dei dell’Olimpo",3,5,"Fantasy","In corso",0,"#7a5aa6"),
+S(4,"Fullmetal Alchemist 1","Hiromu Arakawa","manga","fisico","Fullmetal Alchemist",1,27,"Avventura","Letto",5,"#b23a2e"),
+S(5,"Fullmetal Alchemist 2","Hiromu Arakawa","manga","fisico","Fullmetal Alchemist",2,27,"Avventura","Letto",5,"#c9602f"),
+S(6,"Fullmetal Alchemist 4","Hiromu Arakawa","manga","fisico","Fullmetal Alchemist",4,27,"Avventura","Da leggere",0,"#d9a037"),
+S(7,"Maus","Art Spiegelman","fumetto","fisico","",0,0,"Biografico","Letto",5,"#444444"),
+S(8,"Il nome della rosa","Umberto Eco","libro","fisico","",0,0,"Giallo storico","Da leggere",0,"#8a2a2a"),
+S(9,"Il Piccolo Principe","Antoine de Saint-Exupéry","libro","digitale","",0,0,"Classico","Letto",5,"#e0b34a"),
+S(10,"Dune","Frank Herbert","libro","digitale","",0,0,"Fantascienza","In corso",0,"#c9843a"),
+S(11,"Death Note 1","Tsugumi Ohba","manga","digitale","Death Note",1,12,"Thriller","Letto",4,"#222222"),
+S(12,"Death Note 2","Tsugumi Ohba","manga","digitale","Death Note",2,12,"Thriller","Da leggere",0,"#5a2a2a"),
+S(13,"Berserk 1","Kentaro Miura","manga","fisico","Berserk",1,41,"Dark fantasy","Da leggere",0,"#333333",1)];
+let B=[],f={q:"",t:"",g:""},last;
+const save=()=>{try{localStorage.setItem("libri",JSON.stringify(B))}catch(e){}};
+async function init(){try{const s=localStorage.getItem("libri");if(s)B=JSON.parse(s)}catch(e){}
+if(!B.length){try{const r=await fetch("data/libri.json");B=await r.json()}catch(e){B=SAMPLE}}
+route()}
+const dark=c=>{const n=parseInt(c.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000<140};
+const sw=b=>30+Math.min(b.title.length,26)*1.2+(b._n?12:0);
+const vis=fmt=>B.filter(b=>!b.wish&&b.fmt===fmt&&(!f.t||b.type===f.t)&&(!f.g||b.genre===f.g)&&(!f.q||[b.title,b.author,b.series].join(" ").toLowerCase().includes(f.q.toLowerCase()))).sort((a,b)=>(a.series||a.title).localeCompare(b.series||b.title)||(a.vol||0)-(b.vol||0)||a.title.localeCompare(b.title));
+const grp=L=>{const s={},o=[];L.forEach(b=>{if(b.grp&&b.series){if(s[b.series]){s[b.series]._n++;return}s[b.series]={...b,title:b.series,vol:0,_n:1};o.push(s[b.series])}else o.push(b)});return o};
+const modal=h=>{document.querySelectorAll(".ov").forEach(o=>o.remove());const m=E("div","ov",`<div class="mo">${h}<button class="x" aria-label="Chiudi">✕</button></div>`);m.onclick=e=>{if(e.target===m||e.target.className=="x")m.remove()};document.body.append(m);return m};
+function route(){const v=location.hash.slice(1)||"home";if(v!=last){f={q:"",t:"",g:""};last=v}
+const nm={fisica:"Libreria fisica",kindle:"Kindle",desideri:"Lista dei desideri"}[v]||"";
+$("#app").innerHTML=`<div class="bar">${v=="home"?"<span></span>":'<a href="#home">← Ingresso</a>'}<b>${nm}</b><span><button id="add">+ Aggiungi</button><button id="exp">Esporta</button></span></div><div id="v"></div>`;
+$("#add").onclick=()=>form({fmt:v=="kindle"?"digitale":"fisico",wish:v=="desideri"});$("#exp").onclick=exp;
+const V=$("#v");v=="fisica"||v=="kindle"?lib(v=="fisica"?"fisico":"digitale",V):v=="desideri"?wl(V):home(V)}
+const cnt=fm=>B.filter(b=>!b.wish&&b.fmt==fm).length;
+function home(V){V.innerHTML=`<div class="home"><h1>La mia libreria</h1><p>Scegli dove entrare</p><div class="doors"><a class="door wood" href="#fisica"><b>Libreria fisica</b>${cnt("fisico")} titoli</a><a class="door kdoor" href="#kindle"><b>Kindle</b>${cnt("digitale")} titoli</a></div><a class="wl" href="#desideri">♡ Lista dei desideri (${B.filter(b=>b.wish).length})</a></div>`}
+const spine=b=>b.cover?`<button class="sp fc" data-id="${b.id}" title="${esc(b.title)}" style="background-image:url(${b.cover})"></button>`:`<button class="sp" data-id="${b.id}" style="width:${sw(b)}px;height:${150+b.id*53%36}px;background:${b.color};color:${dark(b.color)?"#fff":"#222"}"><span>${esc(b.title)}</span>${b._n?`<em>×${b._n}</em>`:b.vol?`<em>${b.vol}</em>`:""}</button>`;
+const tile=b=>`<button class="t" data-id="${b.id}"><div class="cv" style="${b.cover?`background-image:url(${b.cover})`:`background:${b.color};color:${dark(b.color)?"#fff":"#222"}`}">${b.cover?"":esc(b.title)}</div><small><b>${esc(b.title)}</b></small><small class="a">${esc(b.author)}${b._n?" · "+b._n+" vol.":""}</small></button>`;
+function lib(fmt,V){const gs=[...new Set(B.filter(b=>!b.wish&&b.fmt===fmt).map(b=>b.genre).filter(Boolean))];
+V.innerHTML=`<div class="fl"><input id="q" placeholder="Cerca titolo, autore o serie" value="${esc(f.q)}"><select id="ft"><option value="">Tutti i tipi</option>${["libro","manga","fumetto"].map(t=>`<option${f.t==t?" selected":""}>${t}</option>`).join("")}</select><select id="fg"><option value="">Tutti i generi</option>${gs.map(g=>`<option${f.g==g?" selected":""}>${esc(g)}</option>`).join("")}</select></div><div id="list"></div>`;
+const fill=()=>{const el=$("#list");if(!el)return;const L=grp(vis(fmt));
+if(!L.length){el.innerHTML="<p class='em'>Nessun titolo trovato. Usa “+ Aggiungi” per inserirne uno.</p>";return}
+if(fmt=="digitale"){el.innerHTML=`<div class="kin"><div class="scr"><div class="kb"><b>Libreria</b><span>${L.length} titoli</span></div><div class="g">${L.map(tile).join("")}</div></div></div>`;return}
+const W=el.clientWidth-60;let R=[[]],w=0;L.forEach(b=>{const s=b.cover?72:sw(b);if(w+s>W&&R.at(-1).length){R.push([]);w=0}R.at(-1).push(b);w+=s+3});
+el.innerHTML=`<div class="shelf">${R.map(r=>`<div class="row">${r.map(spine).join("")}</div>`).join("")}</div>`};
+$("#q").oninput=e=>{f.q=e.target.value;fill()};$("#ft").onchange=e=>{f.t=e.target.value;fill()};$("#fg").onchange=e=>{f.g=e.target.value;fill()};
+$("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)det(b.dataset.id)};window.onresize=fill;fill()}
+function wl(V){const W=B.filter(b=>b.wish);V.innerHTML=W.length?W.map(b=>`<div class="wi"><div><b>${esc(b.title)}</b><br><small>${esc(b.author)} · ${b.fmt}${b.series?" · "+esc(b.series):""}${b.vol?" vol. "+b.vol:""}</small></div><button data-buy="${b.id}">Comprato</button><button data-id="${b.id}">Modifica</button></div>`).join(""):"<p class='em'>La lista è vuota. Aggiungi un titolo e spunta “Lista dei desideri”.</p>";
+V.onclick=e=>{const y=e.target.dataset.buy,d=e.target.dataset.id;if(y){const w=B.find(b=>b.id==y),m=modal(`<h2>Dove lo metti?</h2><p>${esc(w.title)}</p><button class="pri" data-f="fisico" style="margin:0 8px 0 0">Libreria fisica</button><button class="pri" data-f="digitale" style="margin:0">Kindle</button>`);m.addEventListener("click",e=>{const fm=e.target.dataset.f;if(fm){B=B.map(b=>b.id==y?{...b,wish:false,fmt:fm}:b);save();m.remove();route()}})}else if(d)form(B.find(b=>b.id==d))}}
+function det(id){const b=B.find(x=>x.id==id),G=b.grp&&b.series,sv=b.series?B.filter(x=>!x.wish&&x.series==b.series&&x.fmt==b.fmt):[],have=new Map(sv.map(x=>[x.vol,x.id])),mx=Math.max(0,...sv.map(x=>x.vol||0)),tot=Math.max(0,...sv.map(x=>x.tot||0)),lim=tot||(G?mx+1:0);let g="";for(let i=1;i<=lim;i++)g+=have.has(i)?`<button class="y" data-e="${have.get(i)}" title="Modifica volume ${i}">${i}</button>`:`<button class="n" data-a="${i}" title="Aggiungi volume ${i}">${i}</button>`;
+const m=modal(`<div class="dt">${b.cover?`<img src="${b.cover}" alt="">`:`<div class="cv" style="background:${b.color};color:${dark(b.color)?"#fff":"#222"}">${esc(G?b.series:b.title)}</div>`}<div><h2>${esc(G?b.series:b.title)}</h2><p>${esc(b.author)}</p><p class="mt">${b.type} · ${b.fmt}${b.genre?" · "+esc(b.genre):""}</p>${b.series&&!G?`<p>Serie: ${esc(b.series)}${b.vol?" · vol. "+b.vol:""}</p>`:""}${G?"":`<p>${b.status||""} ${b.rating?"· "+"★".repeat(b.rating)+"☆".repeat(5-b.rating):""}</p>${b.notes?`<p class="nt">${esc(b.notes)}</p>`:""}`}</div></div>${lim?`<h3>Volumi della serie: ${have.size}${tot?" su "+tot:""}</h3><p class="mt">Tocca un numero tratteggiato per aggiungere quel volume, uno colorato per modificarlo.</p><div class="vg">${g}</div>`:""}<button id="ed" class="pri" style="margin:10px 0 0">Modifica</button>`);$("#ed").onclick=()=>form(b);const vg=m.querySelector(".vg");if(vg)vg.onclick=e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.e)form(B.find(x=>x.id==t.dataset.e));else{const i=+t.dataset.a;B=[...B,{...b,id:Date.now(),title:b.series+" "+i,vol:i,status:"Da leggere",rating:0,notes:"",cover:""}];save();route();det(id)}}}
+const shrink=f=>new Promise(r=>{const i=new Image;i.onload=()=>{const c=E("canvas");c.width=220;c.height=i.height*220/i.width;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.7))};i.src=URL.createObjectURL(f)});
+function form(b){b={color:"#9c6b3c",fmt:"fisico",...b};const o=(a,v)=>a.map(x=>`<option${x==v?" selected":""}>${x}</option>`).join(""),i=(k,l,t="text",x="")=>`<label>${l}<input id="f_${k}" type="${t}" value="${esc(b[k])}" ${x}></label>`,dl=(id,k)=>`<datalist id="${id}">${[...new Set(B.map(x=>x[k]).filter(Boolean))].map(a=>`<option value="${esc(a)}">`).join("")}</datalist>`;
+const m=modal(`<h2>${b.id?"Modifica titolo":"Nuovo titolo"}</h2><div class="fg">${i("title","Titolo *")}${i("author","Autore *","text",'list="da"')}<label>Tipo<select id="f_type">${o(["libro","manga","fumetto"],b.type)}</select></label><label>Dove<select id="f_fmt">${o(["fisico","digitale"],b.fmt)}</select></label>${i("series","Serie","text",'list="ds"')}${i("vol","N. volume","number",'min="1"')}${i("tot","Volumi totali della serie","number",'min="1"')}${i("genre","Genere")}<label>Stato<select id="f_status">${o(["Da leggere","In corso","Letto"],b.status)}</select></label><label>Voto<select id="f_rating">${o([0,1,2,3,4,5],b.rating||0)}</select></label><label class="w">Note<textarea id="f_notes">${esc(b.notes)}</textarea></label>${i("color","Colore del dorso","color")}<label>Copertina (facoltativa)<input id="f_cover" type="file" accept="image/*"></label><label class="ck"><input id="f_wish" type="checkbox"${b.wish?" checked":""}> Lista dei desideri</label><label class="ck w"><input id="f_grp" type="checkbox"${b.grp?" checked":""}> Raggruppa tutti i volumi con lo stesso nome di serie in un solo titolo</label></div>${dl("da","author")}${dl("ds","series")}<p class="er"></p><button id="sv" class="pri" style="margin:0">Salva</button>${b.id?' <button id="dl" class="pri" style="background:#b03a2e">Elimina</button>':""}`);
+$("#sv").onclick=async()=>{const g=k=>$("#f_"+k).value.trim();if(!g("title")||!g("author")){m.querySelector(".er").textContent="Titolo e autore sono obbligatori.";return}
+const n={id:b.id||Date.now(),title:g("title"),author:g("author"),type:g("type"),fmt:g("fmt"),series:g("series"),vol:+g("vol")||0,tot:+g("tot")||0,genre:g("genre"),status:g("status"),rating:+g("rating"),notes:g("notes"),color:g("color"),wish:$("#f_wish").checked,grp:$("#f_grp").checked,cover:b.cover||""};
+const fl=$("#f_cover").files[0];if(fl)n.cover=await shrink(fl);B=b.id?B.map(x=>x.id==b.id?n:x):[...B,n];if(n.series){const ch=n.grp!==!!b.grp,any=B.some(x=>x.id!=n.id&&x.series==n.series&&x.fmt==n.fmt&&x.grp),v=ch||b.id?n.grp:any;B=B.map(x=>x.series==n.series&&x.fmt==n.fmt?{...x,grp:ch||x.id==n.id?v:x.grp}:x)}save();m.remove();route()};
+if(b.id){let s=0;$("#dl").onclick=e=>{if(!s++){e.target.textContent="Clicca ancora per confermare";return}B=B.filter(x=>x.id!=b.id);save();m.remove();route()}}}
+function exp(){const m=modal(`<h2>Esporta e pubblica</h2><ol><li>Scarica il file con la tua collezione.</li><li>Su GitHub apri il repository del sito ed entra nella cartella <b>data</b>.</li><li>Scegli <b>Add file → Upload files</b> e trascina <b>libri.json</b>: sostituisce quello vecchio.</li><li>Premi <b>Commit changes</b>. Dopo circa un minuto il telefono vede tutto aggiornato.</li></ol><button id="dwn" class="pri" style="margin:0">Scarica libri.json</button><p>Se il download non parte, copia il testo qui sotto in un file chiamato libri.json.</p><textarea readonly rows="4" onclick="this.select()">${esc(JSON.stringify(B))}</textarea><label>Importa un file libri.json <input id="imp" type="file" accept=".json"></label><p class="er"></p>`);
+$("#dwn").onclick=()=>{const a=E("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(B,null,1)],{type:"application/json"}));a.download="libri.json";a.click()};
+$("#imp").onchange=async e=>{try{B=JSON.parse(await e.target.files[0].text());save();m.remove();route()}catch(x){m.querySelector(".er").textContent="File non valido."}}}
+window.onhashchange=route;init();
+</script></body></html>
